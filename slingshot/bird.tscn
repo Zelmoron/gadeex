@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="CircleShape2D" id="BirdShape"]
+radius = 18.0
+
+[node name="Bird" type="RigidBody2D"]
+mass = 3.0
+freeze = true
+continuous_cd = 2
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("BirdShape")
+
+[node name="Body" type="Polygon2D" parent="."]
+color = Color(0.22, 0.38, 0.44, 1)
+polygon = PackedVector2Array(-15, 10, -22, 0, -14, 1, -14, -8, -7, -16, 6, -18, 15, -10, 19, 2, 13, 13, 3, 18, -8, 17)
+
+[node name="Wing" type="Polygon2D" parent="."]
+color = Color(0.42, 0.60, 0.62, 1)
+polygon = PackedVector2Array(-11, 0, 6, 4, -1, 12, -10, 10)
+
+[node name="Eye" type="Polygon2D" parent="."]
+color = Color(1, 0.96, 0.81, 1)
+polygon = PackedVector2Array(6, -10, 11, -10, 11, -5, 6, -5)
+
+[node name="Beak" type="Polygon2D" parent="."]
+color = Color(0.96, 0.69, 0.27, 1)
+polygon = PackedVector2Array(15, -4, 24, 1, 17, 5)
