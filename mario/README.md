@@ -10,9 +10,13 @@
 
 Прыжок на врага сверху убивает его, касание сбоку — проигрыш. Падение в яму тоже начинает уровень заново.
 
-## Файлы
+## Архитектура
 
-- `main.tscn`, `main.gd` — уровень: платформы и враги задаются списками в начале скрипта, флаг и надписи.
-- `player.tscn`, `player.gd` — герой: ходьба, прыжок, анимация, смерть.
-- `enemy.tscn`, `enemy.gd` — враг: ходит туда-сюда и проверяет, прыгнули ли на него сверху.
+- `scenes/main.tscn`, `scripts/main.gd` — корневая сцена-координатор (связывает уровень, игрока и HUD по сигналам, обрабатывает рестарт).
+- `scenes/levels/level_1.tscn`, `scripts/level.gd` — уровень с расставленными платформами, врагами и флагом.
+- `scenes/characters/player.tscn`, `scripts/player.gd` — герой с конечным автоматом (FSM: `IDLE`, `RUN`, `JUMP`) и сигналом `died`.
+- `scenes/characters/enemy.tscn`, `scripts/enemy.gd` — враг: патрулирует в пределах `patrol_distance`, проверяет прыжок сверху.
+- `scenes/items/platform.tscn`, `scripts/platform.gd` — переиспользуемая платформа (`@tool` с настраиваемым `size`).
+- `scenes/items/flag.tscn`, `scripts/flag.gd` — финишный флаг с сигналом `reached`.
+- `scenes/ui/hud.tscn`, `scripts/hud.gd` — интерфейс (подсказка и сообщение о победе).
 - `assets/hero.png` — спрайт героя (4×4 кадра).
