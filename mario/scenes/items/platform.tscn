@@ -1,10 +1,19 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/platform.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/platform.png" id="2"]
 
 [sub_resource type="RectangleShape2D" id="shape"]
 resource_local_to_scene = true
 size = Vector2(120, 20)
+
+[sub_resource type="StyleBoxFlat" id="border"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15, 0.1, 0.08, 1)
 
 [node name="Platform" type="StaticBody2D"]
 script = ExtResource("1")
@@ -13,7 +22,15 @@ script = ExtResource("1")
 position = Vector2(60, 10)
 shape = SubResource("shape")
 
-[node name="Visual" type="ColorRect" parent="."]
+[node name="Visual" type="TextureRect" parent="."]
+clip_contents = true
 offset_right = 120.0
 offset_bottom = 20.0
-color = Color(0.545098, 0.352941, 0.168627, 1)
+texture = ExtResource("2")
+stretch_mode = 1
+
+[node name="Border" type="Panel" parent="."]
+offset_right = 120.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("border")
