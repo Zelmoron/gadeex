@@ -1,0 +1,58 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/level.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/items/slingshot.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/items/block.tscn" id="3"]
+
+[sub_resource type="RectangleShape2D" id="GroundShape"]
+size = Vector2(1700, 80)
+
+[node name="Level1" type="Node2D"]
+script = ExtResource("1")
+
+[node name="FarHills" type="Parallax2D" parent="."]
+z_index = -3
+scroll_scale = Vector2(0.22, 0)
+
+[node name="Ridge" type="Polygon2D" parent="FarHills"]
+color = Color(0.88, 0.7, 0.52, 1)
+polygon = PackedVector2Array(-200, 540, -200, 382, 100, 335, 280, 255, 440, 335, 610, 275, 810, 350, 1010, 235, 1220, 345, 1530, 295, 1800, 390, 1800, 540)
+
+[node name="NearHills" type="Parallax2D" parent="."]
+z_index = -2
+scroll_scale = Vector2(0.53, 0)
+
+[node name="Ridge" type="Polygon2D" parent="NearHills"]
+color = Color(0.7, 0.73, 0.55, 1)
+polygon = PackedVector2Array(-200, 540, -200, 438, 80, 398, 230, 415, 385, 365, 570, 411, 780, 369, 930, 415, 1110, 380, 1290, 402, 1480, 369, 1800, 410, 1800, 540)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(760, 500)
+
+[node name="Shape" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("GroundShape")
+
+[node name="Soil" type="Polygon2D" parent="Ground"]
+color = Color(0.29, 0.35, 0.27, 1)
+polygon = PackedVector2Array(-850, -40, 850, -40, 850, 40, -850, 40)
+
+[node name="Grass" type="Polygon2D" parent="Ground"]
+color = Color(0.44, 0.51, 0.34, 1)
+polygon = PackedVector2Array(-850, -40, 850, -40, 850, -31, -850, -31)
+
+[node name="Slingshot" parent="." instance=ExtResource("2")]
+position = Vector2(184, 364)
+
+[node name="Blocks" type="Node2D" parent="."]
+
+[node name="NearBottom" parent="Blocks" instance=ExtResource("3")]
+position = Vector2(738, 434)
+
+[node name="NearTop" parent="Blocks" instance=ExtResource("3")]
+position = Vector2(738, 382)
+
+[node name="FarBottom" parent="Blocks" instance=ExtResource("3")]
+position = Vector2(1134, 434)
+
+[node name="FarTop" parent="Blocks" instance=ExtResource("3")]
+position = Vector2(1134, 382)
