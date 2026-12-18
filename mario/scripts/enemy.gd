@@ -10,6 +10,7 @@ var _direction := -1
 
 @onready var _start_x := position.x
 @onready var _hitbox: Area2D = $Hitbox
+@onready var _sprite: Sprite2D = $Sprite
 
 
 func _ready() -> void:
@@ -18,6 +19,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_update_patrol_direction()
+	_sprite.flip_h = _direction > 0
 	velocity.x = _direction * speed
 	velocity.y += GRAVITY * delta
 	move_and_slide()

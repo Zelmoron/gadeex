@@ -7,7 +7,8 @@ extends StaticBody2D
 		_apply_size()
 
 @onready var _collision: CollisionShape2D = $CollisionShape2D
-@onready var _visual: ColorRect = $Visual
+@onready var _visual: TextureRect = $Visual
+@onready var _border: Panel = $Border
 
 
 func _ready() -> void:
@@ -26,3 +27,4 @@ func _apply_size() -> void:
 	_collision.shape = shape
 	_collision.position = size / 2.0
 	_visual.size = size
+	_border.size = size

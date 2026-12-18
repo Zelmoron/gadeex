@@ -20,3 +20,6 @@
 - `scenes/items/flag.tscn`, `scripts/flag.gd` — финишный флаг с сигналом `reached`.
 - `scenes/ui/hud.tscn`, `scripts/hud.gd` — интерфейс (подсказка и сообщение о победе).
 - `assets/hero.png` — спрайт героя (4×4 кадра).
+- `assets/enemy.png` — спрайт врага-гриба.
+- `assets/background.png` — фон уровня (небо, облака, холмы) для `Parallax2D`.
+- `assets/platform.png` — тайлящаяся текстура платформ (трава и земля).
