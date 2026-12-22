@@ -21,5 +21,5 @@
 - `scenes/ui/hud.tscn`, `scripts/hud.gd` — интерфейс (подсказка и сообщение о победе).
 - `assets/hero.png` — спрайт героя (4×4 кадра).
 - `assets/enemy.png` — спрайт врага-гриба.
-- `assets/background.png` — фон уровня (небо, облака, холмы) для `Parallax2D`.
+- `assets/bg_sky.png`, `assets/bg_clouds.png`, `assets/bg_mountains.png`, `assets/bg_hills.png` — 4 бесшовных слоя `Parallax2D` (`scroll_scale`: `0.0`, `0.12`, `0.25`, `0.55`).
 - `assets/platform.png` — тайлящаяся текстура платформ (трава и земля).
