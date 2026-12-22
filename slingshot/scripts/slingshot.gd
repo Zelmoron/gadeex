@@ -39,7 +39,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	var band_target := Vector2.ZERO if current_state == State.FLYING else _bird.position
+	var band_target := _bird.position if current_state == State.DRAGGING else Vector2.ZERO
 	_bands.set_point_position(1, band_target)
 
 
