@@ -10,8 +10,18 @@ offset_left = 16.0
 offset_top = 20.0
 offset_right = 944.0
 offset_bottom = 48.0
-text = "A / D или стрелки — идти,  пробел — прыжок,  R — заново.  Дойди до флага!"
+text = "A/D или стрелки — идти. Бег — зажми Shift. Пробел — прыжок. R — заново. Дойди до флага!"
 theme_override_colors/font_color = Color(0.1, 0.15, 0.25, 1)
+
+[node name="Coins" type="Label" parent="."]
+offset_left = 770.0
+offset_top = 16.0
+offset_right = 944.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.1, 0.15, 0.25, 1)
+theme_override_font_sizes/font_size = 22
+text = "Монеты: 0"
+horizontal_alignment = 2
 
 [node name="Message" type="Label" parent="."]
 offset_right = 960.0

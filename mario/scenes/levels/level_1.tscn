@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/level.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/items/platform.tscn" id="2"]
@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" path="res://assets/bg_clouds.png" id="6"]
 [ext_resource type="Texture2D" path="res://assets/bg_mountains.png" id="7"]
 [ext_resource type="Texture2D" path="res://assets/bg_hills.png" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/items/block.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/items/coin.tscn" id="10"]
 
 [node name="Level1" type="Node2D"]
 script = ExtResource("1")
@@ -88,6 +90,37 @@ size = Vector2(600, 60)
 [node name="Platform8" parent="Platforms" instance=ExtResource("2")]
 position = Vector2(2860, 480)
 size = Vector2(400, 60)
+
+[node name="Blocks" type="Node2D" parent="."]
+
+[node name="Block1" parent="Blocks" instance=ExtResource("9")]
+position = Vector2(220, 358)
+
+[node name="Block2" parent="Blocks" instance=ExtResource("9")]
+position = Vector2(290, 358)
+
+[node name="Block3" parent="Blocks" instance=ExtResource("9")]
+position = Vector2(1010, 268)
+
+[node name="Coins" type="Node2D" parent="."]
+
+[node name="Coin1" parent="Coins" instance=ExtResource("10")]
+position = Vector2(165, 450)
+
+[node name="Coin2" parent="Coins" instance=ExtResource("10")]
+position = Vector2(350, 370)
+
+[node name="Coin3" parent="Coins" instance=ExtResource("10")]
+position = Vector2(1010, 355)
+
+[node name="Coin4" parent="Coins" instance=ExtResource("10")]
+position = Vector2(1840, 390)
+
+[node name="Coin5" parent="Coins" instance=ExtResource("10")]
+position = Vector2(2040, 330)
+
+[node name="Coin6" parent="Coins" instance=ExtResource("10")]
+position = Vector2(2720, 450)
 
 [node name="Enemies" type="Node2D" parent="."]
 

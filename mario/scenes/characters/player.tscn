@@ -1,10 +1,79 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/hero.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/forest_hero.png" id="2"]
 
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(22, 52)
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+atlas = ExtResource("2")
+region = Rect2(10, 5, 300, 300)
+
+[sub_resource type="AtlasTexture" id="frame_1"]
+atlas = ExtResource("2")
+region = Rect2(324, 5, 300, 300)
+
+[sub_resource type="AtlasTexture" id="frame_2"]
+atlas = ExtResource("2")
+region = Rect2(637, 5, 300, 300)
+
+[sub_resource type="AtlasTexture" id="frame_3"]
+atlas = ExtResource("2")
+region = Rect2(951, 5, 300, 300)
+
+[sub_resource type="AtlasTexture" id="frame_4"]
+atlas = ExtResource("2")
+region = Rect2(7, 318, 300, 300)
+
+[sub_resource type="AtlasTexture" id="frame_5"]
+atlas = ExtResource("2")
+region = Rect2(320, 318, 300, 300)
+
+[sub_resource type="AtlasTexture" id="frame_6"]
+atlas = ExtResource("2")
+region = Rect2(633, 318, 300, 300)
+
+[sub_resource type="AtlasTexture" id="frame_7"]
+atlas = ExtResource("2")
+region = Rect2(947, 315, 300, 300)
+
+[sub_resource type="AtlasTexture" id="frame_8"]
+atlas = ExtResource("2")
+region = Rect2(2, 631, 300, 300)
+
+[sub_resource type="AtlasTexture" id="frame_9"]
+atlas = ExtResource("2")
+region = Rect2(314, 631, 300, 300)
+
+[sub_resource type="AtlasTexture" id="frame_10"]
+atlas = ExtResource("2")
+region = Rect2(628, 631, 300, 300)
+
+[sub_resource type="AtlasTexture" id="frame_11"]
+atlas = ExtResource("2")
+region = Rect2(942, 631, 300, 300)
+
+[sub_resource type="AtlasTexture" id="frame_12"]
+atlas = ExtResource("2")
+region = Rect2(4, 948, 300, 300)
+
+[sub_resource type="AtlasTexture" id="frame_13"]
+atlas = ExtResource("2")
+region = Rect2(319, 940, 300, 300)
+
+[sub_resource type="AtlasTexture" id="frame_14"]
+atlas = ExtResource("2")
+region = Rect2(639, 936, 300, 300)
+
+[sub_resource type="SpriteFrames" id="hero_frames"]
+animations = [
+{"frames": [{"duration": 1.0, "texture": SubResource("frame_0")}, {"duration": 1.0, "texture": SubResource("frame_1")}, {"duration": 1.0, "texture": SubResource("frame_2")}, {"duration": 1.0, "texture": SubResource("frame_3")}], "loop": 1, "name": &"idle", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("frame_4")}, {"duration": 1.0, "texture": SubResource("frame_5")}, {"duration": 1.0, "texture": SubResource("frame_6")}, {"duration": 1.0, "texture": SubResource("frame_7")}], "loop": 1, "name": &"walk", "speed": 9.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("frame_8")}, {"duration": 1.0, "texture": SubResource("frame_9")}, {"duration": 1.0, "texture": SubResource("frame_11")}, {"duration": 1.0, "texture": SubResource("frame_10")}], "loop": 1, "name": &"run", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("frame_12")}, {"duration": 1.0, "texture": SubResource("frame_13")}], "loop": 0, "name": &"jump", "speed": 16.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("frame_14")}], "loop": 0, "name": &"fall", "speed": 5.0}
+]
 
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 collision_layer = 2
@@ -15,12 +84,12 @@ script = ExtResource("1")
 position = Vector2(0, -26)
 shape = SubResource("body")
 
-[node name="Sprite" type="Sprite2D" parent="."]
-position = Vector2(0, -30)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("2")
-hframes = 4
-vframes = 4
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 3
+position = Vector2(0, -26.128)
+scale = Vector2(0.184, 0.184)
+sprite_frames = SubResource("hero_frames")
+animation = &"idle"
 
 [node name="Camera2D" type="Camera2D" parent="."]
 limit_left = 0

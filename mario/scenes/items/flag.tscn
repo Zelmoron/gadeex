@@ -14,15 +14,54 @@ script = ExtResource("1")
 position = Vector2(0, -80)
 shape = SubResource("flag")
 
-[node name="Pole" type="ColorRect" parent="."]
-offset_left = -4.0
-offset_top = -160.0
-offset_right = 4.0
-color = Color(0.95, 0.95, 0.95, 1)
+[node name="Cloth" type="Polygon2D" parent="."]
+color = Color(0.31, 0.09, 0.12, 1)
+polygon = PackedVector2Array(0, -145, 18, -148, 29, -148, 49, -143, 66, -145, 52, -123, 66, -104, 48, -102, 27, -107, 18, -107, 0, -104)
 
-[node name="Cloth" type="ColorRect" parent="."]
-offset_left = 4.0
-offset_top = -160.0
-offset_right = 50.0
-offset_bottom = -130.0
-color = Color(0.9, 0.15, 0.15, 1)
+[node name="Red" type="Polygon2D" parent="Cloth"]
+color = Color(0.8, 0.1, 0.16, 1)
+polygon = PackedVector2Array(2, -143, 18, -146, 29, -146, 49, -141, 62, -143, 49, -123, 62, -106, 48, -104, 27, -109, 18, -109, 2, -106)
+
+[node name="Fold" type="Polygon2D" parent="Cloth"]
+color = Color(0.98, 0.24, 0.19, 1)
+polygon = PackedVector2Array(3, -143, 18, -146, 29, -146, 40, -143, 35, -110, 27, -112, 18, -112, 3, -110)
+
+[node name="Trim" type="Polygon2D" parent="Cloth"]
+color = Color(1, 0.67, 0.25, 1)
+polygon = PackedVector2Array(3, -143, 18, -146, 29, -146, 49, -141, 62, -143, 60, -140, 49, -139, 29, -144, 18, -144, 3, -141)
+
+[node name="Star" type="Polygon2D" parent="Cloth"]
+color = Color(1, 0.89, 0.36, 1)
+polygon = PackedVector2Array(24, -140, 28, -132, 37, -131, 30, -124, 32, -115, 24, -120, 16, -115, 18, -124, 11, -131, 20, -132)
+
+[node name="Pole" type="Polygon2D" parent="."]
+color = Color(0.24, 0.14, 0.11, 1)
+polygon = PackedVector2Array(-4, -151, 4, -151, 4, 0, -4, 0)
+
+[node name="Wood" type="Polygon2D" parent="Pole"]
+color = Color(0.7, 0.37, 0.15, 1)
+polygon = PackedVector2Array(-2, -150, 2, -150, 2, 0, -2, 0)
+
+[node name="Light" type="Polygon2D" parent="Pole"]
+color = Color(1, 0.74, 0.35, 1)
+polygon = PackedVector2Array(-2, -150, 0, -150, 0, 0, -2, 0)
+
+[node name="Finial" type="Polygon2D" parent="Pole"]
+color = Color(0.33, 0.16, 0.05, 1)
+polygon = PackedVector2Array(-3, -160, 3, -160, 7, -156, 7, -150, 3, -146, -3, -146, -7, -150, -7, -156)
+
+[node name="Gold" type="Polygon2D" parent="Pole/Finial"]
+color = Color(1, 0.67, 0.04, 1)
+polygon = PackedVector2Array(-2, -158, 2, -158, 5, -155, 5, -151, 2, -148, -2, -148, -5, -151, -5, -155)
+
+[node name="Shine" type="Polygon2D" parent="Pole/Finial"]
+color = Color(1, 0.95, 0.62, 1)
+polygon = PackedVector2Array(-2, -158, 2, -158, -5, -151, -5, -155)
+
+[node name="Base" type="Polygon2D" parent="."]
+color = Color(0.24, 0.14, 0.11, 1)
+polygon = PackedVector2Array(-11, 0, -11, -5, -7, -9, -7, -14, 7, -14, 7, -9, 11, -5, 11, 0)
+
+[node name="Gold" type="Polygon2D" parent="Base"]
+color = Color(0.95, 0.59, 0.12, 1)
+polygon = PackedVector2Array(-9, -2, -9, -4, -5, -8, -5, -12, 5, -12, 5, -8, 9, -4, 9, -2)

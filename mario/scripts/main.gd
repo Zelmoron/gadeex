@@ -8,6 +8,8 @@ extends Node2D
 func _ready() -> void:
 	_level.completed.connect(_on_level_completed)
 	_player.died.connect(_on_player_died)
+	for coin in $Level/Coins.get_children():
+		coin.collected.connect(_hud.add_coin)
 
 
 func _unhandled_input(event: InputEvent) -> void:

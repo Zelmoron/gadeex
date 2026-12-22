@@ -5,7 +5,8 @@ signal died
 
 enum State { IDLE, RUN, JUMP }
 
-const SPEED := 220.0
+const WALK_SPEED := 220.0
+const RUN_SPEED := 300.0
 const JUMP_SPEED := -520.0
 const BOUNCE_SPEED := -350.0
 const GRAVITY := 1300.0
@@ -14,7 +15,7 @@ const FALL_LIMIT_Y := 700.0
 var current_state: State = State.IDLE
 var _is_dead := false
 
-@onready var _sprite: Sprite2D = $Sprite
+@onready var _sprite: AnimatedSprite2D = $Sprite
 
 
 func _ready() -> void:
@@ -23,6 +24,11 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	velocity.y += GRAVITY * delta
+
+	var speed := WALK_SPEED
+	if Input.is_action_pressed("run"):
+		speed = RUN_SPEED
+	velocity.x = Input.get_axis("move_left", "move_right") * speed
 
 	match current_state:
 		State.IDLE:
@@ -34,10 +40,19 @@ func _physics_process(delta: float) -> void:
 
 	_update_flip()
 	move_and_slide()
+	_check_blocks()
 	_sync_air_state()
 
 	if position.y > FALL_LIMIT_Y:
 		die()
+
+
+func _check_blocks() -> void:
+	for i in get_slide_collision_count():
+		var collision := get_slide_collision(i)
+		var block := collision.get_collider()
+		if collision.get_normal() == Vector2.DOWN and block.is_in_group("breakable"):
+			block.queue_free()
 
 
 func set_state(new_state: State) -> void:
@@ -58,35 +73,35 @@ func die() -> void:
 
 func stop() -> void:
 	velocity = Vector2.ZERO
-	_sprite.frame = 0
+	_sprite.play("idle")
 	set_physics_process(false)
 
 
 func _handle_idle() -> void:
-	_sprite.frame = 0
-	var direction := Input.get_axis("move_left", "move_right")
-	velocity.x = direction * SPEED
-
+	_sprite.play("idle")
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		_jump()
-	elif direction != 0.0:
+	elif velocity.x != 0.0:
 		set_state(State.RUN)
 
 
 func _handle_run() -> void:
-	_sprite.frame = 4 + (Time.get_ticks_msec() / 120) % 4
-	var direction := Input.get_axis("move_left", "move_right")
-	velocity.x = direction * SPEED
+	if Input.is_action_pressed("run"):
+		_sprite.play("run")
+	else:
+		_sprite.play("walk")
 
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		_jump()
-	elif direction == 0.0:
+	elif velocity.x == 0.0:
 		set_state(State.IDLE)
 
 
 func _handle_jump() -> void:
-	_sprite.frame = 12
-	velocity.x = Input.get_axis("move_left", "move_right") * SPEED
+	if velocity.y < 0:
+		_sprite.play("jump")
+	else:
+		_sprite.play("fall")
 
 
 func _jump() -> void:

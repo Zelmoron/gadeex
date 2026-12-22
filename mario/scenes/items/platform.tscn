@@ -27,6 +27,7 @@ clip_contents = true
 offset_right = 120.0
 offset_bottom = 20.0
 texture = ExtResource("2")
+expand_mode = 1
 stretch_mode = 1
 
 [node name="Border" type="Panel" parent="."]

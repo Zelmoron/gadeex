@@ -1,13 +1,69 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/enemy.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/enemy.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/enemy_walk.png" id="2"]
 
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(32, 32)
 
 [sub_resource type="RectangleShape2D" id="hitbox"]
 size = Vector2(36, 36)
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+atlas = ExtResource("2")
+region = Rect2(51, 17, 440, 440)
+
+[sub_resource type="AtlasTexture" id="frame_1"]
+atlas = ExtResource("2")
+region = Rect2(550, 17, 440, 440)
+
+[sub_resource type="AtlasTexture" id="frame_2"]
+atlas = ExtResource("2")
+region = Rect2(1053, 17, 440, 440)
+
+[sub_resource type="AtlasTexture" id="frame_3"]
+atlas = ExtResource("2")
+region = Rect2(51, 529, 440, 440)
+
+[sub_resource type="AtlasTexture" id="frame_4"]
+atlas = ExtResource("2")
+region = Rect2(550, 529, 440, 440)
+
+[sub_resource type="AtlasTexture" id="frame_5"]
+atlas = ExtResource("2")
+region = Rect2(1054, 529, 440, 440)
+
+[sub_resource type="SpriteFrames" id="enemy_frames"]
+animations = [{
+"frames": [
+{"duration": 1.0, "texture": SubResource("frame_0")},
+{"duration": 1.0, "texture": SubResource("frame_1")},
+{"duration": 1.0, "texture": SubResource("frame_2")},
+{"duration": 1.0, "texture": SubResource("frame_3")},
+{"duration": 1.0, "texture": SubResource("frame_4")},
+{"duration": 1.0, "texture": SubResource("frame_5")}
+],
+"loop": 1,
+"name": &"walk",
+"speed": 9.0
+}]
+
+[sub_resource type="Animation" id="reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/keys = {"times": PackedFloat32Array(0), "values": [Vector2(0.096, 0.096)]}
+
+[sub_resource type="Animation" id="death"]
+resource_name = "death"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.12), "values": [Vector2(0.096, 0.096), Vector2(0.12, 0.024)]}
+
+[sub_resource type="AnimationLibrary" id="animations"]
+_data = {&"RESET": SubResource("reset"), &"death": SubResource("death")}
 
 [node name="Enemy" type="CharacterBody2D"]
 collision_layer = 4
@@ -18,10 +74,15 @@ script = ExtResource("1")
 position = Vector2(0, -16)
 shape = SubResource("body")
 
-[node name="Sprite" type="Sprite2D" parent="."]
-position = Vector2(0, -20)
-scale = Vector2(0.16, 0.16)
-texture = ExtResource("2")
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 3
+scale = Vector2(0.096, 0.096)
+sprite_frames = SubResource("enemy_frames")
+animation = &"walk"
+offset = Vector2(0, -210)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("animations")}
 
 [node name="Hitbox" type="Area2D" parent="."]
 collision_layer = 0

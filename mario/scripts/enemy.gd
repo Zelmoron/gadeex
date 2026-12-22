@@ -10,10 +10,12 @@ var _direction := -1
 
 @onready var _start_x := position.x
 @onready var _hitbox: Area2D = $Hitbox
-@onready var _sprite: Sprite2D = $Sprite
+@onready var _sprite: AnimatedSprite2D = $Sprite
+@onready var _animation: AnimationPlayer = $AnimationPlayer
 
 
 func _ready() -> void:
+	_sprite.play("walk")
 	_hitbox.body_entered.connect(_on_hitbox_body_entered)
 
 
@@ -39,6 +41,15 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 		return
 	if body.velocity.y > 0.0 and body.position.y < position.y - STOMP_OFFSET_Y:
 		body.bounce()
-		queue_free()
+		_die()
 	else:
 		body.die()
+
+
+func _die() -> void:
+	set_physics_process(false)
+	_hitbox.set_deferred("monitoring", false)
+	_sprite.stop()
+	_animation.play("death")
+	await _animation.animation_finished
+	queue_free()
