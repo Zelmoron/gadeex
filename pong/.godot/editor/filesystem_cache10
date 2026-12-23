@@ -1,0 +1,9 @@
+78098b89c88a74ebe8c20117b8754620
+::res://::1797986057
+::res://assets/::1797906570
+::res://assets/fonts/::1797910873
+atariclassic-regular.ttf::FontFile::2585596958864297407::1792682832::1797910873::1::::<><><>0<>0<>1537b704777ddcbc35f70dddfb59f71d<>res://.godot/imported/atariclassic-regular.ttf-c5cc144d7168e8221f951367ff614e18.fontdata::
+::res://scenes/::1797906570
+main.tscn::PackedScene::6277928789223823449::1797906570::0::1::::<><><>0<>0<><>::uid://c6tmkyi3wr2ww::::res://scripts/main.gd<>uid://bc3qn0g163cmp::::res://assets/fonts/atariclassic-regular.ttf
+::res://scripts/::1797906570
+main.gd::GDScript::6988666433565718486::1797906570::0::1::::<>Node2D<><>0<>0<><>::

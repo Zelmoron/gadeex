@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dbmhg50cp74b5"]
 
-[ext_resource type="Script" path="res://scripts/menu.gd" id="1_menu"]
-[ext_resource type="Texture2D" path="res://assets/background.png" id="2_bg"]
-[ext_resource type="Texture2D" path="res://assets/ground.png" id="3_ground"]
-[ext_resource type="Texture2D" path="res://assets/bird.png" id="4_bird"]
+[ext_resource type="Script" uid="uid://cvlc0487363kr" path="res://scripts/menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" uid="uid://dn7ba6qugcd07" path="res://assets/background.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://cb1ts5a8bo63u" path="res://assets/ground.png" id="3_ground"]
+[ext_resource type="Texture2D" uid="uid://dfmbi2ncc7ojp" path="res://assets/bird.png" id="4_bird"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
 bg_color = Color(0.94, 0.55, 0.2, 1)
@@ -29,81 +29,81 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="menu" type="Control"]
+[node name="menu" type="Control" unique_id=69920976]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 480.0
 offset_bottom = 720.0
 script = ExtResource("1_menu")
 
-[node name="background" type="TextureRect" parent="."]
+[node name="background" type="TextureRect" parent="." unique_id=1591018577]
 layout_mode = 0
 offset_right = 480.0
 offset_bottom = 720.0
 texture = ExtResource("2_bg")
 
-[node name="ground" type="TextureRect" parent="."]
+[node name="ground" type="TextureRect" parent="." unique_id=938627542]
 layout_mode = 0
 offset_top = 620.0
 offset_right = 480.0
 offset_bottom = 720.0
 texture = ExtResource("3_ground")
 
-[node name="title" type="Label" parent="."]
+[node name="title" type="Label" parent="." unique_id=219297690]
 layout_mode = 0
 offset_top = 90.0
 offset_right = 480.0
 offset_bottom = 200.0
 theme_override_colors/font_color = Color(1, 0.93, 0.55, 1)
 theme_override_colors/font_outline_color = Color(0.33, 0.2, 0.08, 1)
-theme_override_constants/outline_size = 14
 theme_override_constants/line_spacing = 12
+theme_override_constants/outline_size = 14
 theme_override_font_sizes/font_size = 40
 text = "FLAPPY
 BIRD"
 horizontal_alignment = 1
 
-[node name="bird_sprite" type="Sprite2D" parent="."]
+[node name="bird_sprite" type="Sprite2D" parent="." unique_id=12150219]
 position = Vector2(240, 290)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("4_bird")
 hframes = 3
 frame = 1
 
-[node name="play_button" type="Button" parent="."]
+[node name="play_button" type="Button" parent="." unique_id=1012025212]
 layout_mode = 0
 offset_left = 140.0
 offset_top = 380.0
 offset_right = 340.0
 offset_bottom = 436.0
-theme_override_styles/normal = SubResource("StyleBoxFlat_button")
-theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_button")
 theme_override_colors/font_outline_color = Color(0.33, 0.2, 0.08, 1)
 theme_override_constants/outline_size = 6
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
 text = "ИГРАТЬ"
 
-[node name="exit_button" type="Button" parent="."]
+[node name="exit_button" type="Button" parent="." unique_id=35407870]
 layout_mode = 0
 offset_left = 140.0
 offset_top = 452.0
 offset_right = 340.0
 offset_bottom = 508.0
-theme_override_styles/normal = SubResource("StyleBoxFlat_button")
-theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_button")
 theme_override_colors/font_outline_color = Color(0.33, 0.2, 0.08, 1)
 theme_override_constants/outline_size = 6
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
 text = "ВЫХОД"
 
-[node name="hint" type="Label" parent="."]
+[node name="hint" type="Label" parent="." unique_id=469579132]
 layout_mode = 0
 offset_top = 540.0
 offset_right = 480.0
 offset_bottom = 580.0
 theme_override_colors/font_outline_color = Color(0.12, 0.12, 0.2, 1)
-theme_override_constants/outline_size = 8
 theme_override_constants/line_spacing = 8
+theme_override_constants/outline_size = 8
 text = "ПРОБЕЛ: ВЗМАХ
 ПРОЛЕТИ 10 ТРУБ"
 horizontal_alignment = 1

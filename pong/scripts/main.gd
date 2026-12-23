@@ -30,7 +30,7 @@ func _physics_process(delta):
 	if $Menu.visible:
 		return
 	$Player.position.y += Input.get_axis("ui_up", "ui_down") * 350 * delta
-	$Computer.position.y = move_toward($Computer.position.y, $Ball.position.y - 34, 150 * delta)
+	$Computer.position.y = move_toward($Computer.position.y, $Ball.position.y - 34, 500 * delta)
 	$Player.position.y = clampf($Player.position.y, 0, 420)
 	$Computer.position.y = clampf($Computer.position.y, 0, 420)
 	$Ball.position += velocity * delta
